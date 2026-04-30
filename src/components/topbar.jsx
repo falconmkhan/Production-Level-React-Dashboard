@@ -1,4 +1,9 @@
+import { useContext } from "react"
+import { AuthContext } from "../context/AuthContext"
+
 const Topbar = () => {
+    const { user, logout  } = useContext(AuthContext)
+
     return (
         <>
             <nav className="pl-3 navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
@@ -31,10 +36,18 @@ const Topbar = () => {
                                     <i className="fa fa-cog text-primary"></i>
                                     Settings
                                 </a>
+                                {!user ?
+                                (
                                 <a className="dropdown-item">
+                                    Hello
+                                </a>
+                                ): (
+                                    
+                                <a className="dropdown-item" onClick={logout}>
                                     <i className="fa fa-sign-out text-primary"></i>
                                     Logout
                                 </a>
+                                )}
                             </div>
                         </li>
 
