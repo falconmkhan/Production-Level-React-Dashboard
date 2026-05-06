@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CategoryForm from "../../components/CategoryForm";
 import { getCategory, updateCategory, getSingleCategory } from "../../api/category_api";
-// import { getCategory } from "../../api/category_api";
 
 const EditCategory = () => {
 
@@ -14,18 +13,18 @@ const EditCategory = () => {
 
     useEffect(() => {
 
-        // getSingleCategory(id)
-        //     .then(res => {
-        //         const c = res.data.data;
+        getSingleCategory(id)
+            .then(res => {
+                const c = res.data;
+                console.log(res.data)
+                setCategories({
+                    ...c
+                });
+            })
+            .catch(err => console.error(err));
 
-        //         setCategories({
-        //             ...c
-        //         });
-        //     })
-        //     .catch(err => console.error(err));
-
-        getCategory()
-            .then(res => setCategories(res.data?.data));
+        // getCategory()
+        //     .then(res => setCategories(res.data?.data));
 
     }, [id]);
 

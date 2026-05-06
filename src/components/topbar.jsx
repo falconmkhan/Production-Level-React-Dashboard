@@ -33,13 +33,13 @@ const Topbar = () => {
                             </a>
                             <div className="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
                                 <a className="dropdown-item">
-                                    <i className="fa fa-cog text-primary"></i>
-                                    Settings
+                                    <i className="fa fa-user text-primary"></i>
+                                    {user.name}
                                 </a>
                                 {!user ?
                                 (
                                 <a className="dropdown-item">
-                                    Hello
+                                    User Logged out
                                 </a>
                                 ): (
                                     

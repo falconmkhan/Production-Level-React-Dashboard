@@ -16,20 +16,17 @@ const Category = () => {
         try {
             const res = await getCategory()
             console.log(res.data)
-            setCategory(res.data?.data || []) // actual array
+            setCategory(res.data?.data || [])
         } catch (e) {
             console.log(e)
         }
     }
 
-    const DeleteCategory = async (id)=>{
-        if(!confirm("Are You sure?")) return;
-
+    const DeleteCategory = async (id) => {
+        if (!confirm("Are You sure?")) return;
         await deleteCategory(id)
-        // refresh list
         fetchcategory()
     }
-
 
     useEffect(() => {
         fetchcategory()
@@ -45,10 +42,10 @@ const Category = () => {
                             <div style={top_row}>
                                 <p className="card-title mb-0">All Categories</p>
                                 <Link to="/category/add">
-                                <div className="badge badge-success" style={{ cursor: "pointer" }}>
-                                    <i className="fa fa-add fs-29 mr-2"></i>
-                                    Add Category
-                                </div>
+                                    <div className="badge badge-success" style={{ cursor: "pointer" }}>
+                                        <i className="fa fa-add fs-29 mr-2"></i>
+                                        Add Category
+                                    </div>
                                 </Link>
                             </div>
 
@@ -70,26 +67,21 @@ const Category = () => {
 
                                             <tr key={item.id}>
                                                 <td>{item.id}</td>
-                                                <td>{item.categoryname}</td>
-                                                <td>{item.categorydescr?.split(" ").slice(0, 10).join(" ")}...</td>
-                                                <td><img src={item.categoryimage} className="category_image" /></td>
-
-                                                {/* <td className="font-weight-medium">
-                                                    <div className="badge badge-success" style={{ cursor: "pointer" }}>
-                                                        Available
-                                                    </div>
-                                                </td> */}
+                                                <td>{item.name}</td>
+                                                <td>{item.description?.split(" ").slice(0, 10).join(" ")}...</td>
+                                                <td><img src={item.image} className="category_image" /></td>
 
                                                 <td className="font-weight-medium">
                                                     <Link to={`/category/edit/${item.id}`}>
-                                                    <div className="badge badge-success" style={{ cursor: "pointer" }}>
-                                                        <i className="fa fa-pen-to-square fs-29 mr-2"></i>
-                                                        Edit
-                                                    </div>
+                                                        <div className="badge badge-success" style={{ cursor: "pointer" }}>
+                                                            <i className="fa fa-pen-to-square fs-29 mr-2"></i>
+                                                            Edit
+                                                        </div>
                                                     </Link>
                                                 </td>
+
                                                 <td className="font-weight-medium">
-                                                    <button className="badge badge-danger" onClick={()=> DeleteCategory(item.id)} style={{ border: '0px'}}>
+                                                    <button className="badge badge-danger" onClick={() => DeleteCategory(item.id)} style={{ border: '0px' }}>
                                                         <i className="fa fa-trash fs-29 mr-2"></i>
                                                         Delete
                                                     </button>
@@ -109,6 +101,5 @@ const Category = () => {
         </>
     )
 }
-
 
 export default Category

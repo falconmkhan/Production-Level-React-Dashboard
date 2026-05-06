@@ -15,31 +15,27 @@ const Products = () => {
         display: "flex",
         justifyContent: "space-between",
         padding: '10px'
-
     }
 
     const fetchProducts = async () => {
         try {
             const res = await getProducts(page)
             console.log(res.data)
-            setProducts(res.data?.data || []) // actual array
+            setProducts(res.data?.data || [])
             setMeta(res.data?.meta || {
-                curreny_page: 1,
+                current_page: 1,
                 last_page: null
-            }) // pagination
+            })
         } catch (e) {
             console.log(e)
         }
     }
 
-    const DeleteProduct = async (id)=>{
-        if(!confirm("Are You sure?")) return;
-
+    const DeleteProduct = async (id) => {
+        if (!confirm("Are You sure?")) return;
         await deleteProducts(id)
-        // refresh list
         fetchProducts()
     }
-
 
     useEffect(() => {
         fetchProducts()
@@ -55,10 +51,10 @@ const Products = () => {
                             <div style={top_row}>
                                 <p className="card-title mb-0">All Products</p>
                                 <Link to="/products/add">
-                                <div className="badge badge-success" style={{ cursor: "pointer" }}>
-                                    <i className="fa fa-add fs-29 mr-2"></i>
-                                    Add Product
-                                </div>
+                                    <div className="badge badge-success" style={{ cursor: "pointer" }}>
+                                        <i className="fa fa-add fs-29 mr-2"></i>
+                                        Add Product
+                                    </div>
                                 </Link>
                             </div>
 
@@ -81,28 +77,22 @@ const Products = () => {
 
                                             <tr key={item.id}>
                                                 <td>{item.id}</td>
-                                                <td>{item.productname}</td>
-                                                <td>{item.productprice}</td>
-                                                <td>{item.category?.categoryname}</td>
-                                                {/* <td>{item.productdescr?.split(" ").slice(0, 10).join(" ")}...</td> */}
-                                                <td><img src={item.productimage} className="product_image" /></td>
-
-                                                {/* <td className="font-weight-medium">
-                                                    <div className="badge badge-success" style={{ cursor: "pointer" }}>
-                                                        Available
-                                                    </div>
-                                                </td> */}
+                                                <td>{item.name}</td>
+                                                <td>{item.price}</td>
+                                                <td>{item.category?.name  ? item.category?.name : 'N/A'}</td>
+                                                <td><img src={item.image} className="product_image" /></td>
 
                                                 <td className="font-weight-medium">
                                                     <Link to={`/products/edit/${item.id}`}>
-                                                    <div className="badge badge-success" style={{ cursor: "pointer" }}>
-                                                        <i className="fa fa-pen-to-square fs-29 mr-2"></i>
-                                                        Edit
-                                                    </div>
+                                                        <div className="badge badge-success" style={{ cursor: "pointer" }}>
+                                                            <i className="fa fa-pen-to-square fs-29 mr-2"></i>
+                                                            Edit
+                                                        </div>
                                                     </Link>
                                                 </td>
+
                                                 <td className="font-weight-medium">
-                                                    <button className="badge badge-danger" onClick={()=> DeleteProduct(item.id)} style={{ border: '0px'}}>
+                                                    <button className="badge badge-danger" onClick={() => DeleteProduct(item.id)} style={{ border: '0px' }}>
                                                         <i className="fa fa-trash fs-29 mr-2"></i>
                                                         Delete
                                                     </button>
@@ -113,23 +103,23 @@ const Products = () => {
                                         ))}
                                     </tbody>
                                 </table>
+
                                 <div className="d-flex justify-content-between m-4">
-                                    <button className="btn  btn-sm btn-primary"
+                                    <button className="btn btn-sm btn-primary"
                                         disabled={page <= 1}
                                         onClick={() => setPage(page - 1)}
                                     >
                                         Prev
                                     </button>
 
-                                    {/* <span>{meta.current_page || page} </span> */}
-
-                                    <button className="btn  btn-sm btn-success"
+                                    <button className="btn btn-sm btn-success"
                                         disabled={meta.last_page !== null && page >= meta.last_page}
                                         onClick={() => setPage(page + 1)}
                                     >
                                         Next
                                     </button>
                                 </div>
+
                             </div>
 
                         </div>
@@ -139,6 +129,5 @@ const Products = () => {
         </>
     )
 }
-
 
 export default Products

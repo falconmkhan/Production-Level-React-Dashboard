@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 const ProductForm = ({ initialData = null, categories = [], onSubmit, loading }) => {
 
     const [form, setForm] = useState({
-        productname: "",
-        productdescr: "",
-        productprice: "",
+        name: "",
+        description: "",
+        price: "",
         category_id: "",
-        productimage: null
+        image: null
     });
 
     const [preview, setPreview] = useState(null);
@@ -15,14 +15,14 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading })
     useEffect(() => {
         if (initialData) {
             setForm({
-                productname: initialData.productname || "",
-                productdescr: initialData.productdescr || "",
-                productprice: initialData.productprice || "",
+                name: initialData.name || "",
+                description: initialData.description || "",
+                price: initialData.price || "",
                 category_id: initialData.category_id || "",
-                productimage: null
+                image: null
             });
 
-            setPreview(initialData.productimage);
+            setPreview(initialData.image);
         }
     }, [initialData]);
 
@@ -32,7 +32,7 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading })
 
     const handleFileChange = (e) => {
         const file = e.target.files[0];
-        setForm({ ...form, productimage: file });
+        setForm({ ...form, image: file });
 
         if (file) {
             setPreview(URL.createObjectURL(file));
@@ -65,8 +65,8 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading })
                         <label>Product Name</label>
                         <input
                             type="text"
-                            name="productname"
-                            value={form.productname}
+                            name="name"
+                            value={form.name}
                             onChange={handleChange}
                         />
                     </div>
@@ -75,8 +75,8 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading })
                         <label>Price</label>
                         <input
                             type="number"
-                            name="productprice"
-                            value={form.productprice}
+                            name="price"
+                            value={form.price}
                             onChange={handleChange}
                         />
                     </div>
@@ -84,8 +84,8 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading })
                     <div className="form-group full">
                         <label>Description</label>
                         <textarea
-                            name="productdescr"
-                            value={form.productdescr}
+                            name="description"
+                            value={form.description}
                             onChange={handleChange}
                         />
                     </div>
@@ -100,7 +100,7 @@ const ProductForm = ({ initialData = null, categories = [], onSubmit, loading })
                             <option value="">Select Category</option>
                             {categories.map((cat) => (
                                 <option key={cat.id} value={cat.id}>
-                                    {cat.categoryname}
+                                    {cat.name}
                                 </option>
                             ))}
                         </select>

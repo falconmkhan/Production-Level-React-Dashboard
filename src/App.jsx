@@ -15,30 +15,33 @@ function App() {
   return (
     <>
       <BrowserRouter>
-        {/* <Navbar /> */}
-        <AuthCheck>
-          <Routes>
-            <Route path="/" element={<Navbar />}>
-              <Route index element={ <Dashboard />}/>
-              
-              <Route path="products" element={<Products />} />
-              <Route path="products/add" element={<CreateProduct />} />
-              <Route path="products/edit/:id" element={<EditProduct />} />
-
-
-               <Route path="category" element={<Category />} />
-              <Route path="category/add" element={<CreateCategory />} />
-              <Route path="category/edit/:id" element={<EditCategory />} />
-
-            </Route>
-          </Routes>
-        </AuthCheck>
 
         <Routes>
+          <Route path="/" element={<AuthCheck><Navbar /></AuthCheck>}>
+            {/* ALL child routes:
+            Dashboard
+            Products
+            Category
+            will render INSIDE Navbar */}
+
+            <Route index element={<Dashboard />} /> {/* This is Outlet comes from side bar  */} 
+
+            <Route path="products" element={<Products />} />
+            <Route path="products/add" element={<CreateProduct />} />
+            <Route path="products/edit/:id" element={<EditProduct />} />
+
+
+            <Route path="category" element={<Category />} />
+            <Route path="category/add" element={<CreateCategory />} />
+            <Route path="category/edit/:id" element={<EditCategory />} />
+
+          </Route>
+
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+
         </Routes>
-        
+
       </BrowserRouter>
 
     </>

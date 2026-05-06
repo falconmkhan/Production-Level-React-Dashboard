@@ -2,7 +2,7 @@ import { useState, useContext } from "react";
 import { login } from "../../api/auth_api";
 import { AuthContext } from "../../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
-import './AuthCss.css'
+// import './AuthCss.css'
 
 const Login = () => {
 
@@ -18,9 +18,9 @@ const Login = () => {
         e.preventDefault();
 
         try {
-            const res = await login(form); // ✅ API CALL
+            const res = await login(form); // API CALL
 
-            loginUser(res.data); // ✅ SAVE USER
+            loginUser(res.data); // SAVE USER
 
             navigate("/"); // redirect dashboard
 

@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { register } from "../../api/auth_api";
 import { AuthContext } from "../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Register = () => {
 
@@ -82,6 +82,11 @@ const Register = () => {
                 />
 
                 <button type="submit">Register</button>
+
+                <p>
+                    Do have an account? <Link to="/login">Login</Link>
+                </p>
+
 
             </form>
         </div>
