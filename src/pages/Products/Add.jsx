@@ -20,7 +20,12 @@ const CreateProduct = () => {
             await createProducts(formData);
             navigate("/products");
         } catch (err) {
-            console.log(err);
+            if (err.response?.status == 422) {
+                console.log("Validation Errors:", err.response.data.errors);
+            }
+            else {
+                console.log(err);
+            }
         } finally {
             setLoading(false);
         }

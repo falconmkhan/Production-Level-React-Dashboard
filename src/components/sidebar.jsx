@@ -58,7 +58,7 @@ const Sidebar = () => {
 
 
                         <li className="nav-item">
-                            <Link to="" className="nav-link">
+                            <Link to="/category" className="nav-link">
                                 <i className="fas fa-th-large menu-icon"></i>
                                 <span className="menu-title">Category</span>
                             </Link>

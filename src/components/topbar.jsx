@@ -10,10 +10,10 @@ const Topbar = () => {
 
                 <div className="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
 
-                    <a className="navbar-brand brand-logo mr-5 font-weight-bold" href="index.html"><img src="assets/images/logo.png"
+                    <a className="navbar-brand brand-logo mr-5 font-weight-bold" href=""><img src="assets/images/logo.png"
                         className="mr-2" alt="logo" />React Dashboard</a>
 
-                    <a className="navbar-brand brand-logo-mini font-weight-bold " href="index.html"><img src="assets/images/logo.png"
+                    <a className="navbar-brand brand-logo-mini font-weight-bold " href=""><img src="assets/images/logo.png"
                         alt="logo" /></a>
                 </div>
 
